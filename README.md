@@ -1,4 +1,4 @@
-# ovos-stt-plugin-whisper-browser
+# <img src='icon.png' card_color='#000000' width='50' height='50' style='vertical-align:bottom'/> ovos-stt-plugin-whisper-browser
 
 An [OpenVoiceOS](https://openvoiceos.org) speech-to-text plugin that runs
 OpenAI's **Whisper** on the device itself, in the browser. The recording
