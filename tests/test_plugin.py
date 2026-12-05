@@ -44,6 +44,12 @@ def test_transcribes_with_the_language_and_default_model(host):
     assert host.calls[-1] == ("transcribe", 32000, 16000, "nl", plugin.DEFAULT_MODEL)
 
 
+def test_norwegian_bokmal_is_norwegian_to_whisper(host):
+    plugin.WhisperBrowserSTT({}).execute(audio(), "nb-NO")
+    assert host.calls[-1][3] == "no"
+    assert "nb" in plugin.WhisperBrowserSTT.available_languages
+
+
 def test_a_language_with_its_own_model(host):
     plugin.WhisperBrowserSTT({}).execute(audio(), "en-US")
     assert host.calls[-1][-1] == plugin.MODELS["en"]

@@ -73,6 +73,9 @@ LANGUAGES = {
     "ta", "te", "tg", "th", "tk", "tl", "tr", "tt", "uk", "ur", "uz", "vi", "yi", "yo",
     "zh", "yue",
 }
+#: OVOS' code for a language where Whisper has another: Norwegian Bokmål (nb-NO)
+#: is "no" to Whisper
+WHISPER_CODE = {"nb": "no"}
 
 
 class WhisperBrowserSTT(STT):
@@ -86,6 +89,7 @@ class WhisperBrowserSTT(STT):
         import js
         from pyodide.ffi import run_sync, to_js
         lang = (language or self.lang or "en").split("-")[0].lower()
+        lang = WHISPER_CODE.get(lang, lang)
         if lang not in LANGUAGES:
             raise ValueError(f"Whisper does not know the language {language}")
         model = self.model or model_for(lang, bool(self.config.get("light")))
@@ -100,4 +104,4 @@ class WhisperBrowserSTT(STT):
 
     @classproperty
     def available_languages(cls) -> set:
-        return set(LANGUAGES)
+        return set(LANGUAGES) | set(WHISPER_CODE)

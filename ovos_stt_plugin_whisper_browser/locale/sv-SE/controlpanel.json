@@ -1,0 +1,10 @@
+{
+ "whisperbrowser.title": "Whisper-lyssning i webbläsaren",
+ "whisperbrowser.intro": "Taligenkänning på enheten, i webbläsaren. Modellen hämtas en gång; det du säger lämnar aldrig enheten.",
+ "whisperbrowser.model": "Modell",
+ "whisperbrowser.model.hint": "En taligenkänningsmodell i ONNX för transformers.js. Tom: den bästa för varje språk.",
+ "whisperbrowser.wait.hint": "Av: tills modellen är hämtad lyssnar reserven. På: den väntar, för en enhet utan nätverk att falla tillbaka på.",
+ "whisperbrowser.wait": "Vänta på nedladdningen",
+ "whisperbrowser.light": "Lätt modell",
+ "whisperbrowser.light.hint": "För en enhet med lite minne: en mindre modell, där språket har en (danska: 95 MB i stället för 320 MB), lite mindre exakt."
+}
