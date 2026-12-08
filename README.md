@@ -90,8 +90,20 @@ On Danish commands it gets 34.5% of the words wrong, Røst 29.3% and
 whisper-base 62.1%, at a third of Røst's memory
 ([stt-models](https://github.com/emkay-voice/stt-models/blob/main/docs/danish.md#a-light-model)).
 
-`model` in the config sets one model for every language instead, any
-speech recognition model in ONNX for transformers.js, for instance
+### An answer in another language
+
+A skill can ask for one answer in another language than the assistant's –
+the language teacher's "say dog in English" (`request_lang`). The plugin hears
+it with that language's model. On a `light` device it only loads a model for
+the assistant's own language, or a light model: never a big one for another
+language. It raises instead, and the host listens another way if the user chose
+one (Emkay: OpenVoiceOS' servers, or typing).
+
+### One model for everything
+
+`model` in the config sets one model for the assistant's language instead of
+`MODELS` – an answer in another language still gets that language's model.
+Any speech recognition model in ONNX for transformers.js, for instance
 `onnx-community/whisper-tiny` (~65 MB, faster, less accurate) or
 `onnx-community/whisper-small` (~510 MB, more accurate, slow without WebGPU).
 
