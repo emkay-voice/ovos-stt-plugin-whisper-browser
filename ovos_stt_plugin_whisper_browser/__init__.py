@@ -85,6 +85,25 @@ class WhisperBrowserSTT(STT):
         super().__init__(config)
         self.model = self.config.get("model")   # None: by language (MODELS)
 
+    def model_for(self, lang: str) -> str:
+        """The model for an answer in ``lang`` – the language actually listened
+        in, which can be another than the assistant's (a skill asking for the
+        answer in English: request_lang). A model chosen in the settings is for
+        the assistant's own language only; Røst, say, knows only Danish.
+
+        On a device with little memory (``light``) the plugin only loads a model
+        for the assistant's own language, or a language's light model: the big
+        multilingual one never. It raises instead, and the host uses another
+        way of listening if the user chose one (Emkay: the servers, or typing)."""
+        own = (self.lang or "en").split("-")[0].lower()
+        own = WHISPER_CODE.get(own, own)
+        light = bool(self.config.get("light"))
+        if lang == own and self.model:
+            return self.model
+        if light and lang != own and lang not in LIGHT_MODELS:
+            raise RuntimeError(f"no model for {lang} on a device with little memory")
+        return model_for(lang, light)
+
     def execute(self, audio, language=None):
         import js
         from pyodide.ffi import run_sync, to_js
@@ -92,7 +111,7 @@ class WhisperBrowserSTT(STT):
         lang = WHISPER_CODE.get(lang, lang)
         if lang not in LANGUAGES:
             raise ValueError(f"Whisper does not know the language {language}")
-        model = self.model or model_for(lang, bool(self.config.get("light")))
+        model = self.model_for(lang)
         if not run_sync(js.emkayWhisper.ready(model)) and not self.config.get("wait_for_download"):
             # loading now; the host's stt.fallback_module hears this one.
             # With "wait_for_download" (no network to fall back on, e.g.

@@ -68,12 +68,12 @@ def test_light_danish_uses_its_light_model(host):
 def test_light_without_a_light_model_keeps_the_language_model(host):
     plugin.WhisperBrowserSTT({"light": True}).execute(audio(), "en-US")
     assert host.calls[-1][-1] == plugin.MODELS["en"]
-    plugin.WhisperBrowserSTT({"light": True}).execute(audio(), "nl-NL")
+    plugin.WhisperBrowserSTT({"lang": "nl-NL", "light": True}).execute(audio(), "nl-NL")
     assert host.calls[-1][-1] == plugin.DEFAULT_MODEL
 
 
 def test_model_in_config_wins_over_light(host):
-    plugin.WhisperBrowserSTT({"light": True, "model": "onnx-community/whisper-tiny"}).execute(audio(), "da-DK")
+    plugin.WhisperBrowserSTT({"lang": "da-DK", "light": True, "model": "onnx-community/whisper-tiny"}).execute(audio(), "da-DK")
     assert host.calls[-1][-1] == "onnx-community/whisper-tiny"
 
 
@@ -103,3 +103,19 @@ def test_unknown_language(host):
 
 def test_languages():
     assert {"da", "en", "de", "fr", "nl"} <= plugin.WhisperBrowserSTT.available_languages
+
+
+def test_a_chosen_model_is_for_the_assistants_own_language(host):
+    stt = plugin.WhisperBrowserSTT({"lang": "da-DK", "model": "emkay-voice/roest-wav2vec2-315m-onnx"})
+    stt.execute(audio(), "da-DK")
+    assert host.calls[-1][-1] == "emkay-voice/roest-wav2vec2-315m-onnx"
+    stt.execute(audio(), "en-US")                    # an answer asked for in English
+    assert host.calls[-1][-1] == plugin.MODELS["en"]
+
+
+def test_a_small_device_never_loads_a_big_model_for_another_language(host):
+    stt = plugin.WhisperBrowserSTT({"lang": "da-DK", "light": True})
+    stt.execute(audio(), "da-DK")
+    assert host.calls[-1][-1] == plugin.LIGHT_MODELS["da"]
+    with pytest.raises(RuntimeError):
+        stt.execute(audio(), "en-US")
