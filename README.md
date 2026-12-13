@@ -117,6 +117,10 @@ In the [control panel](https://github.com/OpenVoiceOS/ovos-control-panel) the pl
 `wait_for_download`, saved in the section above, and whether it is the
 listener in use (`controlpanel.json`).
 
+## Questions and ideas
+
+Ask, share an idea or show what you made in [Plugins & Voices](https://github.com/orgs/emkay-voice/discussions/categories/plugins-voices) in Emkay's discussions – reading needs no account. Something that doesn't work goes in this repo's [issues](https://github.com/emkay-voice/ovos-stt-plugin-whisper-browser/issues).
+
 ## License
 
 Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
