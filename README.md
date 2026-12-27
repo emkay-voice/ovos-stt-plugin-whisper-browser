@@ -37,16 +37,6 @@ emkayWhisper.transcribe(pcm16, rate, lang, model) // Promise<string>
 
 ## Configuration
 
-```json
-{
-  "stt": {
-    "module": "ovos-stt-plugin-whisper-browser",
-    "fallback_module": "ovos-stt-plugin-server",
-    "ovos-stt-plugin-whisper-browser": {}
-  }
-}
-```
-
 While the model downloads the first time, the plugin fails so
 `fallback_module` hears you. With `"wait_for_download": true` it waits for the
 model instead; for when there is no network to fall back on (Emkay's "local
@@ -116,6 +106,33 @@ base. Whisper knows about 100 languages; `available_languages` lists them.
 In the [control panel](https://github.com/OpenVoiceOS/ovos-control-panel) the plugin has a page under Voice: the model, `light` and
 `wait_for_download`, saved in the section above, and whether it is the
 listener in use (`controlpanel.json`).
+
+## Without the control panel
+
+The settings are in `~/.config/mycroft/mycroft.conf`, under `stt` → `ovos-stt-plugin-whisper-browser`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `model` | not set | A model of your own choice. Not set: by language, above |
+| `light` | `false` | Use the smaller model where the language has one, [above](#light-models) |
+| `wait_for_download` | `false` | Wait for the model the first time, instead of letting `fallback_module` hear you |
+
+For example, a tablet with little memory:
+
+```json
+{
+  "stt": {
+    "module": "ovos-stt-plugin-whisper-browser",
+    "fallback_module": "ovos-stt-plugin-server",
+    "ovos-stt-plugin-whisper-browser": {
+      "light": true
+    }
+  }
+}
+```
+
+`module` is what makes OpenVoiceOS use the plugin. If `mycroft.conf` already has an `stt` part,
+change it there. Restart OpenVoiceOS afterwards.
 
 ## Questions and ideas
 
